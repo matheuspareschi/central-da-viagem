@@ -7,8 +7,8 @@ const ADDRESSES = {
   kraftAzalea: "1365 Alabama Dr, Winter Park, FL 32789.",
   rollinsCollege: "131 E. Comstock Avenue.",
   parkAvenue: "Park Ave, Winter Park, FL 32789.",
-  traderJoes: "8323 Sand Lake Rd, Orlando, FL 32819.",
-  tjMaxx: "5295 International Dr, Orlando, FL 32819.",
+  traderJoes: "131 N Orlando Ave, Winter Park, FL 32789.",
+  tjMaxx: "80 W Grant St, Orlando, FL 32806.",
 } as const;
 
 export default {
@@ -449,12 +449,12 @@ export default {
           {
             title: "Noite",
             steps: [
-              // REVISAR: trecho novo, duração estimada.
-              { kind: "transit", time: "18:25", duration: "~30 min", destinationName: "Trader Joe's Orlando (Dr. Phillips)" },
-              { kind: "stop", time: "18:55", stopId: "trader-joes-dr-phillips", name: "Trader Joe's Orlando (Dr. Phillips)", icon: "bag" },
-              // REVISAR: trecho novo, duração estimada; TJ Maxx passou de 17:20 para 17:45.
-              { kind: "transit", time: "19:35", duration: "~10 min", destinationName: "TJ Maxx (International Drive)" },
-              { kind: "stop", time: "19:45", stopId: "tj-maxx-idrive", name: "TJ Maxx", icon: "bag" },
+              // REVISAR: trecho novo, duração estimada; calculada para o endereço antigo (Dr. Phillips), conferir com o de Winter Park.
+              { kind: "transit", time: "18:25", duration: "~30 min", destinationName: "Trader Joe's Winter Park" },
+              { kind: "stop", time: "18:55", stopId: "trader-joes-winter-park", name: "Trader Joe's Winter Park", icon: "bag" },
+              // REVISAR: trecho novo, duração estimada; calculada para o endereço antigo (International Drive), conferir com o da W Grant St.
+              { kind: "transit", time: "19:35", duration: "~10 min", destinationName: "TJ Maxx (W Grant St)" },
+              { kind: "stop", time: "19:45", stopId: "tj-maxx-w-grant-st", name: "TJ Maxx", icon: "bag" },
               // REVISAR: horário de saída e duração estimados; chegada ~20:55.
               { kind: "transit", time: "20:25", duration: "~30 min", destinationName: "Storey Lake Resort, Kissimmee" },
             ],
@@ -637,28 +637,30 @@ export default {
             ],
           },
           {
-            id: "trader-joes-dr-phillips",
-            link: mapSearchUrl("Trader Joe's Orlando (Dr. Phillips)", ADDRESSES.traderJoes),
-            name: "Trader Joe's Orlando (Dr. Phillips)",
+            id: "trader-joes-winter-park",
+            link: mapSearchUrl("Trader Joe's Winter Park", ADDRESSES.traderJoes),
+            name: "Trader Joe's Winter Park",
             icon: "bag",
             time: "18:55",
             sections: [
-              { color: "citrus", icon: "bag", title: "Lojas", paragraphs: ["Trader Joe's (Dr. Phillips)."] },
+              { color: "citrus", icon: "bag", title: "Lojas", paragraphs: ["Trader Joe's (Winter Park)."] },
+              { color: "navy", icon: "target", title: "Endereço e horário", paragraphs: [ADDRESSES.traderJoes, "Aberto todos os dias, das **8h às 21h**."] },
+              { color: "palm", icon: "bag", title: "Vale a visita", paragraphs: ["Supermercado excelente e barato para **queijos especiais**, pastas, castanhas, snacks low-carb da marca própria e produtos sazonais de Natal."] },
               // REVISAR (dica a definir): o Thiago não informou dica nem curiosidade.
               { color: "citrus", icon: "bag", title: "Sobre", paragraphs: ["Conhecida por oferecer alimentos exclusivos a preços acessíveis em um ambiente descontraído. Fundada em 1967 na Califórnia, a empresa se destaca por vender principalmente **produtos de marca própria** e por ter uma equipe de atendimento bastante amigável."] },
             ],
           },
           {
-            id: "tj-maxx-idrive",
+            id: "tj-maxx-w-grant-st",
             link: mapSearchUrl("TJ Maxx", ADDRESSES.tjMaxx),
             name: "TJ Maxx",
             icon: "bag",
             time: "19:45",
             sections: [
               { color: "citrus", icon: "bag", title: "Lojas", paragraphs: ["TJ Maxx (moda e casa, preço de desconto)."] },
-              // REVISAR: tirei a distância até o Walmart de Turkey Lake, que saiu desta trilha.
-              { color: "gold", icon: "lightbulb", title: "Dica", paragraphs: ["Fica no **mesmo trecho de International Drive** do Outlet Marketplace da manhã, já no sentido de volta para Kissimmee."] },
-              { color: "palm", icon: "target", title: "Dica extra", paragraphs: ["Na mesma área tem **Ross Dress for Less** e **dd's Discounts**, caso sobre tempo/energia para mais uma parada rápida."] },
+              { color: "navy", icon: "parking", title: "Endereço e Estacionamento", paragraphs: [ADDRESSES.tjMaxx, "Estacionamento **gratuito** no próprio complexo."] },
+              { color: "gold", icon: "lightbulb", title: "Horário", paragraphs: ["Aberta todos os dias, das **9h30 às 21h30**."] },
+              { color: "palm", icon: "target", title: "Dica", paragraphs: ["Amplamente elogiada pelos moradores por ser uma das unidades **mais limpas, tranquilas e bem organizadas** de Orlando."] },
             ],
           },
         ],
