@@ -20,20 +20,24 @@ export default {
   title: "Últimas compras e voo de volta",
   itinerary: {
     kind: "schedule",
-    summary: "Check-out com guarda de malas, últimas compras e fotos em Manhattan, e saída para o JFK para o voo das 19h.",
+    summary: "Check-out com guarda de malas, últimas compras e fotos em Manhattan, e saída para o JFK. De volta a São Paulo em dois voos: Rafael e Isabela às 19h10 (LA 8181) e Silvana e Gabriel às 19h25 (DL 6052).",
     group: FAMILIA_NARCIZO,
     journey: {
       tiles: [
-        { label: "Check-out", value: "8h30" },
         { label: "Saída para o JFK", value: "13h15" },
         { label: "Chegada ao aeroporto", value: "14h30" },
-        { label: "Voo de retorno", value: "19h00" },
+        { label: "Voo Rafael e Isabela", value: "19h10" },
+        { label: "Voo Silvana e Gabriel", value: "19h25" },
       ],
       notes: [
         { icon: "return", text: "Meta de chegada ao aeroporto: entre **14h30 e 15h00**." },
-        { icon: "car", text: "Saída para o JFK às 13h15, com o carro pedido entre 12h15 e 13h15 durante a organização das bagagens." },
+        { icon: "transit", text: "São **dois voos diferentes**: LA 8181 (Rafael e Isabela, 19h10) e DL 6052 (Silvana e Gabriel, 19h25, JFK Terminal 4)." },
+        { icon: "info", text: "Chegada a São Paulo (GRU) às **7h00 de 06/01**, nos dois voos." },
       ],
-      alerts: ["Guarda de malas em 05/01 e transporte para o JFK ainda a confirmar."],
+      alerts: [
+        "Guarda de malas em 05/01 e transporte para o JFK ainda a confirmar.",
+        "Reconfirmar voos, terminais e portões 48 horas antes do embarque.",
+      ],
     },
     periods: [
       {
@@ -58,10 +62,46 @@ export default {
       },
       {
         title: "Noite",
-        steps: [stop("19:00", "Voo de retorno", "target")],
+        steps: [
+          stop("19:10", "Voo LA 8181 JFK → GRU (Rafael e Isabela)", "target", "voos-retorno"),
+          stop("19:25", "Voo DL 6052 JFK → GRU (Silvana e Gabriel)", "target", "voos-retorno"),
+        ],
       },
     ],
     cards: [
+      {
+        id: "voos-retorno",
+        name: "Voos de volta • Nova York → São Paulo",
+        icon: "target",
+        time: "19:10",
+        address: "Aeroporto JFK, Nova York",
+        sections: [
+          listSection("navy", "target", "Silvana e Gabriel", [
+            "Delta DL 6052, operado pela LATAM",
+            "JFK Terminal 4 → GRU Terminal 3",
+            "19h25 de 05/01 → 07h00 de 06/01",
+            "Reserva: veja no e-mail ou no app da Delta",
+          ]),
+          listSection("navy", "target", "Rafael e Isabela", [
+            "LATAM LA 8181 • JFK → GRU (terminal não informado no resumo dos voos)",
+            "19h10 de 05/01 → 07h00 de 06/01",
+            "Reserva: veja no e-mail ou no app da LATAM",
+          ]),
+          listSection("citrus", "bag", "Bagagem", [
+            "Rafael e Isabela: Rafael tem item pessoal + mala pequena de 12 kg + 1 mala despachada de 23 kg (confirmada); confirmar separadamente a franquia da Isabela",
+            "Silvana e Gabriel: bagagem não confirmada; conferir ida e volta. A tarifa Light não comprova mala despachada",
+          ]),
+          listSection("attn", "alert", "Pendências dos voos", [
+            "Reconfirmar no aplicativo da Delta o DL 6052 de Silvana e Gabriel: JFK 19h25 de 05/01 → GRU 7h00 de 06/01",
+            "Reconfirmar na LATAM o LA 8181 de Rafael e Isabela: JFK 19h10 de 05/01 → GRU 7h00 de 06/01",
+            "Baixar os aplicativos Delta e LATAM e manter as reservas salvas",
+            "Fazer o check-in on-line assim que cada companhia liberar",
+            "Salvar os cartões de embarque no celular e também imprimir uma cópia",
+            "Reconfirmar horários, terminais e portões 48 horas antes",
+            "Não despachar passaportes, dinheiro, remédios, carregadores ou documentos",
+          ]),
+        ],
+      },
       {
         id: "jfk",
         name: "Transporte para o JFK",

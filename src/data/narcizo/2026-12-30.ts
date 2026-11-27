@@ -90,7 +90,7 @@ export default {
           confirmedSection("Washington Union Station (WAS) → New York Moynihan Train Hall (NYP) • 30/12/2026 • 15h25 → 18h24 • duração 2h59."),
           listSection("navy", "target", "Dados confirmados", [
             "Trem: Acela 2118 • Business Class",
-            "Código da reserva: **513D10**",
+            "Código da reserva: veja no e-mail ou no app da Amtrak (não fica neste app, que é público)",
             "Assentos: Carro 9 Quiet Car • 7C, 7D, 8C e 8D",
             "Valor total: não informado no eTicket",
             "Bagagens por pessoa: 1 item pessoal + 2 malas até 22,7 kg",

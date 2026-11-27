@@ -1,3 +1,4 @@
+import { acessoPredioAirbnb, codigosNoCelularAirbnb, entradaPredioAirbnb, portaApartamentoAirbnb, wifiAirbnb } from "./airbnbMiami";
 import { addressSection, attentionSection, confirmedSection, FAMILIA_NARCIZO, listSection, stop, transit } from "./builders";
 import { reservaLocacaoCarro } from "./locacaoCarro";
 import type { NarcizoDay } from "./types";
@@ -123,6 +124,11 @@ export default {
         address: "707 Washington Avenue, Miami Beach",
         sections: [
           addressSection("707 Washington Avenue • Miami Beach."),
+          codigosNoCelularAirbnb,
+          entradaPredioAirbnb,
+          acessoPredioAirbnb,
+          portaApartamentoAirbnb,
+          wifiAirbnb,
           listSection("navy", "house", "Hospedagem", ["Entrada: 25/12/2026 às 15h", "Saída: 28/12/2026 às 11h"]),
         ],
       },
