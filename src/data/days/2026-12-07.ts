@@ -412,9 +412,9 @@ export default {
         journey: {
           tiles: [
             { label: "Sair de casa", value: "9h25" },
-            { label: "Volta a Storey Lake", value: "~20h55" },
+            { label: "Volta a Storey Lake", value: "~21h00" },
             { label: "Paradas", value: "8" },
-            { label: "No carro, no dia", value: "~2h40" },
+            { label: "No carro, no dia", value: "~2h35" },
           ],
           notes: [
             { icon: "info", text: "**Levar snacks leves** (queijo, fruta, salgadinho) para os trajetos entre os jardins e a Park Avenue." },
@@ -449,14 +449,14 @@ export default {
           {
             title: "Noite",
             steps: [
-              // REVISAR: trecho novo, duração estimada; calculada para o endereço antigo (Dr. Phillips), conferir com o de Winter Park.
-              { kind: "transit", time: "18:25", duration: "~30 min", destinationName: "Trader Joe's Winter Park" },
+              // REVISAR: duração estimada (sem medição), conferir no Google Maps; saída ajustada para chegar às 18:55.
+              { kind: "transit", time: "18:45", duration: "~10 min", destinationName: "Trader Joe's Winter Park" },
               { kind: "stop", time: "18:55", stopId: "trader-joes-winter-park", name: "Trader Joe's Winter Park", icon: "bag" },
-              // REVISAR: trecho novo, duração estimada; calculada para o endereço antigo (International Drive), conferir com o da W Grant St.
-              { kind: "transit", time: "19:35", duration: "~10 min", destinationName: "TJ Maxx (W Grant St)" },
+              // REVISAR: duração estimada (sem medição), conferir no Google Maps; saída ajustada para chegar às 19:45.
+              { kind: "transit", time: "19:25", duration: "~20 min", destinationName: "TJ Maxx (W Grant St)" },
               { kind: "stop", time: "19:45", stopId: "tj-maxx-w-grant-st", name: "TJ Maxx", icon: "bag" },
-              // REVISAR: horário de saída e duração estimados; chegada ~20:55.
-              { kind: "transit", time: "20:25", duration: "~30 min", destinationName: "Storey Lake Resort, Kissimmee" },
+              // REVISAR: horário de saída e duração estimados; chegada ~21:00.
+              { kind: "transit", time: "20:25", duration: "~35 min", destinationName: "Storey Lake Resort, Kissimmee" },
             ],
           },
         ],
