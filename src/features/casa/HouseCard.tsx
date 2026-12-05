@@ -29,6 +29,9 @@ export function HouseCard() {
       <p className="mt-2 text-sm leading-[1.4]">
         <b>Entrada do condomínio:</b> {houseInfo.communityEntrance}
       </p>
+      <p className="mt-1 text-sm leading-[1.4]">
+        <b>Portão principal:</b> {houseInfo.mainGateAddress}
+      </p>
 
       <div className="mt-3.5">
         <CopyableRow label="Wi-Fi · rede" value={houseInfo.wifiNetwork} copyLabel="Copiar nome da rede Wi-Fi" />

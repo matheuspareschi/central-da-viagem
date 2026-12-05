@@ -2,6 +2,7 @@ export const houseInfo = {
   name: "Storey Lake Resort",
   address: "4801 Dedication Street, Kissimmee, FL 34746",
   communityEntrance: "4715 Kings Castle Circle",
+  mainGateAddress: "2741 Semicolon Ave, Kissimmee, FL 34746",
   ownerSmsPhone: "+1 (407) 842-8507",
   wifiNetwork: "WonderVacationHomes.com",
   wifiPassword: "welcomewonder",
@@ -21,6 +22,7 @@ export interface UsefulContact {
 export const usefulContacts: UsefulContact[] = [
   { name: "Lu Viagens", detail: "Gestora da viagem", phone: "+55 (14) 99752-9709" },
   { name: "Consulado-Geral do Brasil em Orlando", phone: "+1 (321) 758-7050" },
+  { name: "Plantão consular", detail: "Emergências fora do horário", phone: "+55 (61) 98260-0310" },
   // Valores de exemplo: trocar pelos dados reais do seguro.
   { name: "Seguro de viagem · 24h", detail: "Apólice AX-2026-004821", phone: "+55 11 5039-9039" },
 ];
