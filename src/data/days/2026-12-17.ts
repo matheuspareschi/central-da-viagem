@@ -1,15 +1,15 @@
-import { epicUniverseAttractions } from "../epicUniverseAttractions";
+import { islandsAttractions } from "../islandsAttractions";
 import type { DayData } from "../../types";
 
 export default {
   dateISO: "2026-12-17",
-  calendarTitle: "Epic Universe",
+  calendarTitle: "Islands of Adventure",
   day: 17,
   park: {
-    name: "Epic Universe",
-    departure: "8h30",
-    opening: "10h",
-    closing: "21h",
+    name: "Islands of Adventure",
+    departure: "8h10",
+    opening: "9h",
+    closing: "19h",
   },
   weekday: "Qui",
   liturgicalWeekday: "4ª sem. do Advento",
@@ -19,18 +19,17 @@ export default {
     oldTestamentReading: "2 Samuel 6:1–11",
     gospelReading: "Marcos 9:9–13",
   },
-  title: "Epic Universe",
+  title: "Islands of Adventure",
   itinerary: {
     kind: "checklist",
-    parkId: "epic-universe",
-    summary: "Primeira visita ao Epic Universe, na ordem do roteiro.",
+    parkId: "islands-of-adventure",
+    // REVISAR (notes): Item "Chegada e preparação" redistribuído; conferir.
+    summary: "Primeira visita ao Islands of Adventure, na ordem do roteiro.",
     journey: {
-      tiles: [{ label: "Acordar", value: "7h30" }, { label: "Sair de casa", value: "8h30" }, { label: "Chegada no parque", value: "9h20" }, { label: "Parque aberto", value: "10h–21h" }],
-      notes: [
-        { icon: "info", text: "Ida até os portões: mesmos horários do Universal Studios." },
-      ],
-      alerts: ["Confirmar no app o horário de abertura."],
+      tiles: [{ label: "Acordar", value: "7h10" }, { label: "Sair de casa", value: "8h10" }, { label: "Estacionamento abre", value: "8h00" }, { label: "Parque aberto", value: "9h–19h" }],
+      notes: [],
+      alerts: [],
     },
-    attractions: epicUniverseAttractions,
+    attractions: islandsAttractions,
   },
 } satisfies DayData;
