@@ -1,4 +1,4 @@
-// Atrações do Epic Universe, na ordem do roteiro. Os dias 15 e 22 seguem a mesma lista.
+// Atrações do Epic Universe, na ordem do roteiro. Os dias 17 e 22 seguem a mesma lista.
 import type { ChecklistItem } from "../types";
 
 export const epicUniverseAttractions: ChecklistItem[] = [

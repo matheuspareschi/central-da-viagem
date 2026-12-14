@@ -1,133 +1,18 @@
-import { mapSearchUrl } from "../../lib/maps";
+import { islandsAttractions } from "../islandsAttractions";
 import type { DayData, DayPeriod, JourneyNote, StopCard } from "../../types";
 
-const FREE_LUNCH_ALERT = "**Almoço livre**: cada um come quando quiser, com os snacks do carro ou algo rápido no local.";
-
-const WAKE_UP_TILE = { label: "Acordar", value: "7h00" };
-const IHOP_TILE = { label: "IHOP", value: "~8h30" };
 const RETURN_TILE = { label: "Volta", value: "22h00" };
+const LEAVE_ISLANDS_TILE = { label: "Sair do Islands", value: "16h45" }; // REVISAR: horário estimado para chegar ao estacionamento às 17h30
 
-const DAY_NOTES: JourneyNote[] = [
-  { icon: "car", text: "De carro: **~25 min** da casa até o IHOP (6005 International Dr), saindo **às 8h**." },
-];
 const NIGHT_NOTE: JourneyNote = {
   icon: "info",
   text: "Os dois locais da noite (Kia Center e Dr. Phillips Center) ficam a **poucos quarteirões** um do outro.",
 };
 
-/** A manhã é igual nas duas variações do dia; a tarde (jantar no Outlet) e a noite mudam só no destino e no estacionamento. */
-const morningPeriod: DayPeriod = {
-  title: "Manhã",
-  steps: [
-    { kind: "transit", time: "08:00", duration: "~25 min", destinationName: "IHOP (International Dr)" },
-    { kind: "stop", time: "08:30", stopId: "ihop-6005-international-dr", name: "Café da manhã no IHOP", icon: "burger" },
-    { kind: "transit", time: "10:00", duration: "11 min", destinationName: "Orlando International Premium Outlets" },
-    { kind: "stop", time: "10:15", stopId: "outlet-international-premium", name: "Orlando International Premium Outlets", icon: "bag" },
-  ],
-};
-
-const afternoonPeriod = (destinationName: string): DayPeriod => ({
+const leaveIslandsPeriod = (destinationName: string): DayPeriod => ({
   title: "Tarde",
-  steps: [
-    { kind: "stop", time: "16:00", stopId: "", name: "Jantar no Outlet", icon: "burger" }, // REVISAR: horário estimado
-    { kind: "transit", time: "17:00", destinationName }, // REVISAR: horário estimado
-  ],
+  steps: [{ kind: "transit", time: "16:45", duration: "~30 min", destinationName }], // REVISAR: tempo de deslocamento estimado
 });
-
-const dayCards: StopCard[] = [
-    {
-      id: "ihop-6005-international-dr",
-      link: mapSearchUrl("IHOP", "6005 International Dr, Orlando, FL 32819"),
-      name: "IHOP",
-      icon: "burger",
-      time: "08:30",
-      sections: [
-        {
-          color: "navy",
-          icon: "parking",
-          title: "Endereço",
-          paragraphs: ["6005 International Dr, Orlando, FL 32819 (esquina com a Universal Blvd)."],
-        },
-        {
-          color: "citrus",
-          icon: "burger",
-          title: "Sobre",
-          paragraphs: [
-            "Rede de panquecas e café da manhã americano. Avaliações de viajantes falam em comida servida rápido e cerca de **US$ 20 por pessoa** no brunch. A unidade abre 24 horas.",
-          ],
-        },
-        {
-          color: "gold",
-          icon: "lightbulb",
-          title: "Dica",
-          paragraphs: [
-            "**Chegue cedo**: com cerca de 10 pessoas, a espera por mesa pode ser longa.",
-            "Panquecas e **French toast** são o forte da casa.",
-          ],
-        },
-        {
-          color: "palm",
-          icon: "leaf",
-          title: "Desconto",
-          paragraphs: ["O IHOP tem cardápio sênior para **maiores de 55 anos**, com preços menores. Vale perguntar na mesa."],
-        },
-        {
-          color: "attn",
-          icon: "alert",
-          title: "Atenção",
-          paragraphs: [
-            "Horário desta unidade não conferido na página oficial: **confirmar no Google Maps**.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "outlet-international-premium",
-      link: mapSearchUrl("Orlando International Premium Outlets", "4951 International Dr, Orlando, FL 32819"),
-      name: "Orlando International Premium Outlets",
-      icon: "bag",
-      time: "10:15",
-      shopRegionId: "international-premium-outlets",
-      sections: [
-        {
-          color: "navy",
-          icon: "parking",
-          title: "Endereço e estacionamento",
-          paragraphs: [
-            "4951 International Dr, Orlando, FL 32819, no extremo norte da International Drive, perto da I-4.",
-            "Cerca de 3.000 vagas: **chegar na abertura** ajuda a achar vaga.",
-          ],
-        },
-        {
-          color: "citrus",
-          icon: "bag",
-          title: "Lojas",
-          list: [
-            "Mais de 180 lojas.",
-            "Entre as lojas do diretório: **adidas, PUMA, Converse**, Foot Locker, Crocs, Fossil, Brooks Brothers, BOSS, Banana Republic e Armani.",
-            "Seguir a aba International Premium Outlets da planilha Compras_na_Florida__2026.xlsx, com as **lojas ⭐ primeiro**.",
-          ],
-        },
-        {
-          color: "gold",
-          icon: "lightbulb",
-          title: "Horário",
-          paragraphs: [
-            "Horário normal: segunda a sábado, **das 10h às 21h**. Em dezembro pode variar.",
-          ],
-        },
-        {
-          color: "attn",
-          icon: "alert",
-          title: "Atenção",
-          paragraphs: [
-            "Sacolas não entram no Kia Center: antes do jogo, **deixe tudo no porta-malas**, fora de vista.",
-            "Confirmar o **horário do dia 16** no site do outlet.",
-          ],
-        },
-      ],
-    },
-];
 
 const gameCards: StopCard[] = [
     {
@@ -229,7 +114,7 @@ const gameCards: StopCard[] = [
           icon: "alert",
           title: "Atenção",
           paragraphs: [
-            "**Bolsas e recipientes não entram**, exceto pequenas bolsas médicas e de bebê. Leve só uma **clutch pequena** e deixe as sacolas do outlet no carro.",
+            "**Bolsas e recipientes não entram**, exceto pequenas bolsas médicas e de bebê. Leve só uma **clutch pequena** e deixe o restante no carro.",
             "Horário do jogo (19h) e das portas **não confirmados** em fonte oficial: conferir no ingresso.",
             "Fim do jogo estimado entre 21h30 e 22h.",
           ],
@@ -309,12 +194,9 @@ const christmasCards: StopCard[] = [
 
 export default {
   dateISO: "2026-12-16",
-  calendarTitle: "IHOP, compras e noite de jogo ou de natal",
   day: 16,
   weekday: "Qua",
   liturgicalWeekday: "3ª sem. do Advento",
-  title: "Café da manhã no IHOP, compras e noite em Orlando",
-  split: ["compras", "turismo"],
   reading: {
     label: "3ª sem. do Advento",
     oldTestamentReading: "Malaquias 3:16–4:6",
@@ -322,24 +204,46 @@ export default {
     gospelReading: "João 3:17–21",
     psalm: "Salmo 125",
   },
+  calendarTitle: "Islands of Adventure e noite de jogo ou de natal",
+  title: "Islands of Adventure e noite em Orlando",
+  split: ["parque", "turismo"],
   itinerary: {
     kind: "split",
     tracks: [
       {
-        key: "noite-jogo",
-        category: "compras",
-        title: "Café da manhã no IHOP, compras e jogo de basquete",
-        mode: "schedule",
-        summary: "Café da manhã no IHOP, compras no International Premium Outlets até o fim da tarde e, à noite, o jogo do Orlando Magic x Cleveland Cavaliers no Kia Center (400 W Church St), às 19h (horário de Orlando).",
-        group: "Grupo todo de dia · os meninos no jogo à noite",
+        key: "islands-of-adventure",
+        category: "parque",
+        title: "Islands of Adventure",
+        mode: "checklist",
+        parkId: "islands-of-adventure",
+        park: {
+          name: "Islands of Adventure",
+          departure: "8h10",
+          opening: "9h",
+          closing: "19h",
+        },
+        summary: "Primeira visita ao Islands of Adventure, na ordem do roteiro.",
         journey: {
-          tiles: [WAKE_UP_TILE, IHOP_TILE, { label: "Início do jogo", value: "19h00" }, RETURN_TILE],
-          notes: [...DAY_NOTES, NIGHT_NOTE],
-          alerts: [FREE_LUNCH_ALERT],
+          tiles: [{ label: "Acordar", value: "7h10" }, { label: "Sair de casa", value: "8h10" }, { label: "Estacionamento abre", value: "8h00" }, { label: "Parque aberto", value: "9h–19h" }],
+          notes: [],
+          alerts: [],
+        },
+        attractions: islandsAttractions,
+      },
+      {
+        key: "noite-jogo",
+        category: "turismo",
+        title: "Orlando Magic no Kia Center",
+        mode: "schedule",
+        summary: "Jogo do Orlando Magic x Cleveland Cavaliers no Kia Center (400 W Church St), às 19h (horário de Orlando).",
+        group: "Os meninos",
+        journey: {
+          tiles: [LEAVE_ISLANDS_TILE, { label: "Início do jogo", value: "19h00" }, RETURN_TILE],
+          notes: [NIGHT_NOTE],
+          alerts: [],
         },
         periods: [
-          morningPeriod,
-          afternoonPeriod("Centro de Orlando (estacionamento)"),
+          leaveIslandsPeriod("Centro de Orlando (estacionamento)"),
           {
             title: "Noite",
             steps: [
@@ -350,23 +254,22 @@ export default {
             ],
           },
         ],
-        cards: [...dayCards, ...gameCards],
+        cards: gameCards,
       },
       {
         key: "noite-natal",
-        category: "compras",
-        title: "Café da manhã no IHOP, compras e noite de natal",
+        category: "turismo",
+        title: "Decoração de Natal no Dr. Phillips Center",
         mode: "schedule",
-        summary: "Café da manhã no IHOP, compras no International Premium Outlets até o fim da tarde e, à noite, a decoração de Natal (Frontyard Holiday Festival, gratuito) no Dr. Phillips Center (445 S Magnolia Ave).",
-        group: "Grupo todo de dia · outro grupo na decoração à noite",
+        summary: "Decoração de Natal (Frontyard Holiday Festival, gratuito) no Dr. Phillips Center (445 S Magnolia Ave).",
+        group: "Outro grupo",
         journey: {
-          tiles: [WAKE_UP_TILE, IHOP_TILE, { label: "Chegada", value: "17h30" }, RETURN_TILE],
-          notes: [...DAY_NOTES, NIGHT_NOTE],
-          alerts: [FREE_LUNCH_ALERT],
+          tiles: [LEAVE_ISLANDS_TILE, { label: "Chegada", value: "17h30" }, RETURN_TILE],
+          notes: [NIGHT_NOTE],
+          alerts: [],
         },
         periods: [
-          morningPeriod,
-          afternoonPeriod("Administration Garage (centro de Orlando)"),
+          leaveIslandsPeriod("Administration Garage (centro de Orlando)"),
           {
             title: "Noite",
             steps: [
@@ -376,7 +279,7 @@ export default {
             ],
           },
         ],
-        cards: [...dayCards, ...christmasCards],
+        cards: christmasCards,
       },
     ],
   },
@@ -384,17 +287,17 @@ export default {
     {
       id: "noite-do-jogo",
       label: "Noite do jogo",
-      calendarTitle: "IHOP, compras e noite de jogo",
-      supportLine: "Grupo todo de dia · **os meninos** no jogo à noite",
-      trackKeys: ["noite-jogo"],
+      calendarTitle: "Islands of Adventure e noite de jogo",
+      supportLine: "Islands de dia · **os meninos** no jogo à noite",
+      trackKeys: ["islands-of-adventure", "noite-jogo"],
       isDefault: true,
     },
     {
       id: "noite-de-natal",
       label: "Noite de Natal",
-      calendarTitle: "IHOP, compras e noite de natal",
-      supportLine: "Grupo todo de dia · **outro grupo** na decoração à noite",
-      trackKeys: ["noite-natal"],
+      calendarTitle: "Islands of Adventure e noite de natal",
+      supportLine: "Islands de dia · **outro grupo** na decoração à noite",
+      trackKeys: ["islands-of-adventure", "noite-natal"],
     },
   ],
 } satisfies DayData;

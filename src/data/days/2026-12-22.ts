@@ -52,7 +52,7 @@ export default {
   itinerary: {
     kind: "checklist",
     parkId: "epic-universe",
-    summary: "Segunda visita ao Epic Universe, com as atrações do dia 15 e o Le Cirque Arcanus.",
+    summary: "Segunda visita ao Epic Universe, com as atrações do dia 17 e o Le Cirque Arcanus.",
     journey: {
       tiles: [
         { label: "Acordar", value: "8h00" },

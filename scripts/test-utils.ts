@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { allTollSteps, tollStages } from "../src/data/pedagio.ts";
-import day18 from "../src/data/days/2026-12-18.ts";
+import day19 from "../src/data/days/2026-12-19.ts";
 import day10 from "../src/data/days/2026-12-10.ts";
 import day16 from "../src/data/days/2026-12-16.ts";
 import { toDayEntry } from "../src/lib/parkChecklist.ts";
@@ -69,10 +69,10 @@ const tests: Array<[string, () => void]> = [
     assert.equal(optionQuestion("2026-12-19", "2026-12-18"), "Qual roteiro você quer seguir neste dia?");
     assert.equal(optionQuestion("2026-12-17", "2026-12-18"), "Qual roteiro você fez neste dia?");
   }],
-  ["dia 18: só o Islands, sem opções de roteiro", () => {
-    assert.equal("options" in day18, false);
-    assert.equal(day18.itinerary.kind, "checklist");
-    assert.equal(day18.category, "parque");
+  ["dia 19: só o Islands, sem opções de roteiro", () => {
+    assert.equal("options" in day19, false);
+    assert.equal(day19.itinerary.kind, "checklist");
+    assert.equal(day19.category, "parque");
   }],
   ["dia 10: escolher uma opção deixa só a trilha dela", () => {
     const option = findOption(day10, "daily-dealz-outlet-e-islands");
@@ -82,17 +82,12 @@ const tests: Array<[string, () => void]> = [
     assert.equal(day.category, "compras");
     assert.equal(day.split, undefined);
   }],
-  ["dia 16: cada opção é um roteiro único, com a mesma manhã e o jantar no Outlet à tarde", () => {
+  ["dia 16: as duas opções têm o Islands de dia e uma noite diferente", () => {
     const keysOf = (id: string) => day16.options.find((option) => option.id === id)?.trackKeys;
-    assert.deepEqual(keysOf("noite-do-jogo"), ["noite-jogo"]);
-    assert.deepEqual(keysOf("noite-de-natal"), ["noite-natal"]);
-    const periodsOf = (key: string) => day16.itinerary.tracks.find((track) => track.key === key)?.periods;
-    assert.deepEqual(periodsOf("noite-jogo")?.[0], periodsOf("noite-natal")?.[0]);
-    for (const key of ["noite-jogo", "noite-natal"]) {
-      const afternoon = periodsOf(key)?.[1];
-      assert.equal(afternoon?.title, "Tarde");
-      assert.equal(afternoon?.steps[0].kind === "stop" && afternoon.steps[0].name, "Jantar no Outlet");
-    }
+    assert.deepEqual(keysOf("noite-do-jogo"), ["islands-of-adventure", "noite-jogo"]);
+    assert.deepEqual(keysOf("noite-de-natal"), ["islands-of-adventure", "noite-natal"]);
+    const islands = day16.itinerary.tracks.find((track) => track.key === "islands-of-adventure");
+    assert.equal(islands?.mode, "checklist");
   }],
   ["dia 16: o estacionamento do jogo tem opções para escolher e o da noite de Natal é a Administration Garage", () => {
     const cardsOf = (key: string) => day16.itinerary.tracks.find((track) => track.key === key)?.cards ?? [];

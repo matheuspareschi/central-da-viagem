@@ -1,4 +1,4 @@
-// Atrações do Islands of Adventure, na ordem do roteiro. Os dias 17 e 18 seguem a mesma lista.
+// Atrações do Islands of Adventure, na ordem do roteiro. Os dias 16 e 19 seguem a mesma lista.
 import type { ChecklistItem } from "../types";
 
 export const islandsAttractions: ChecklistItem[] = [
