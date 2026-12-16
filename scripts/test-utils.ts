@@ -82,20 +82,18 @@ const tests: Array<[string, () => void]> = [
     assert.equal(day.category, "compras");
     assert.equal(day.split, undefined);
   }],
-  ["dia 16: as duas opções têm o Islands de dia e uma noite diferente", () => {
+  ["dia 16: cada opção é um roteiro único (IHOP e Winter Garden de dia), com noite de jogo ou de compras", () => {
     const keysOf = (id: string) => day16.options.find((option) => option.id === id)?.trackKeys;
-    assert.deepEqual(keysOf("noite-do-jogo"), ["islands-of-adventure", "noite-jogo"]);
-    assert.deepEqual(keysOf("noite-de-natal"), ["islands-of-adventure", "noite-natal"]);
-    const islands = day16.itinerary.tracks.find((track) => track.key === "islands-of-adventure");
-    assert.equal(islands?.mode, "checklist");
+    assert.deepEqual(keysOf("noite-do-jogo"), ["noite-jogo"]);
+    assert.deepEqual(keysOf("noite-de-compras"), ["noite-compras"]);
+    const periodsOf = (key: string) => day16.itinerary.tracks.find((track) => track.key === key)?.periods;
+    assert.deepEqual(periodsOf("noite-jogo")?.[0], periodsOf("noite-compras")?.[0]);
   }],
-  ["dia 16: o estacionamento do jogo tem opções para escolher e o da noite de Natal é a Administration Garage", () => {
-    const cardsOf = (key: string) => day16.itinerary.tracks.find((track) => track.key === key)?.cards ?? [];
-    const options = cardsOf("noite-jogo").find((card) => card.id === "parking-game")?.parkingOptions;
+  ["dia 16: o estacionamento do jogo tem opções para escolher", () => {
+    const cards = day16.itinerary.tracks.find((track) => track.key === "noite-jogo")?.cards ?? [];
+    const options = cards.find((card) => card.id === "parking-game")?.parkingOptions;
     assert.equal(options?.length, 5);
     assert.equal(new Set(options?.map((option) => option.id)).size, 5);
-    assert.ok(cardsOf("noite-natal").some((card) => card.id === "administration-garage"));
-    assert.ok(!cardsOf("noite-jogo").some((card) => card.id === "administration-garage"));
   }],
   ["estacionamento: escolha do cartão mostra o nome; sem escolha, convida a escolher", () => {
     const option = { id: "a", name: "Garagem A", address: "x", walk: "5 min a pé", price: "**US$ 10**", details: "d" };

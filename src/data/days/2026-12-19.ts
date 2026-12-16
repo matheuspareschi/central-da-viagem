@@ -20,7 +20,7 @@ export default {
   itinerary: {
     kind: "checklist",
     parkId: "islands-of-adventure",
-    summary: "Segunda visita ao Islands of Adventure, com as mesmas atrações do dia 16.",
+    summary: "Segunda visita ao Islands of Adventure, com as mesmas atrações do dia 18.",
     journey: {
       tiles: [
         { label: "Acordar", value: "8h00" },

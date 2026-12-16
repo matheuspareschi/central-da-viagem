@@ -1,17 +1,134 @@
-import { islandsAttractions } from "../islandsAttractions";
-import type { DayData, DayPeriod, JourneyNote, StopCard } from "../../types";
+import { mapSearchUrl } from "../../lib/maps";
+import { shopRegions } from "../shopping";
+import type { DayData, DayPeriod, StopCard } from "../../types";
 
-const RETURN_TILE = { label: "Volta", value: "22h00" };
-const LEAVE_ISLANDS_TILE = { label: "Sair do Islands", value: "16h45" }; // REVISAR: horário estimado para chegar ao estacionamento às 17h30
+const FREE_LUNCH_ALERT = "**Almoço livre**: cada um come quando quiser, com os snacks do carro ou algo rápido no local.";
+const UNDEFINED_TIME = "A definir";
+const VILLAGE_ADDRESS = shopRegions["winter-garden-village"].address;
 
-const NIGHT_NOTE: JourneyNote = {
-  icon: "info",
-  text: "Os dois locais da noite (Kia Center e Dr. Phillips Center) ficam a **poucos quarteirões** um do outro.",
+const ihopCard: StopCard = {
+  id: "ihop-6005-international-dr",
+  link: mapSearchUrl("IHOP", "6005 International Dr, Orlando, FL 32819"),
+  name: "IHOP",
+  icon: "burger",
+  time: "08:30",
+  sections: [
+    {
+      color: "navy",
+      icon: "parking",
+      title: "Endereço",
+      paragraphs: ["6005 International Dr, Orlando, FL 32819 (esquina com a Universal Blvd)."],
+    },
+    {
+      color: "citrus",
+      icon: "burger",
+      title: "Sobre",
+      paragraphs: [
+        "Rede de panquecas e café da manhã americano. Avaliações de viajantes falam em comida servida rápido e cerca de **US$ 20 por pessoa** no brunch. A unidade abre 24 horas.",
+      ],
+    },
+    {
+      color: "gold",
+      icon: "lightbulb",
+      title: "Dica",
+      paragraphs: [
+        "**Chegue cedo**: com cerca de 10 pessoas, a espera por mesa pode ser longa.",
+        "Panquecas e **French toast** são o forte da casa.",
+      ],
+    },
+    {
+      color: "palm",
+      icon: "leaf",
+      title: "Desconto",
+      paragraphs: ["O IHOP tem cardápio sênior para **maiores de 55 anos**, com preços menores. Vale perguntar na mesa."],
+    },
+    {
+      color: "attn",
+      icon: "alert",
+      title: "Atenção",
+      paragraphs: [
+        "Horário desta unidade não conferido na página oficial: **confirmar no Google Maps**.",
+      ],
+    },
+  ],
 };
 
-const leaveIslandsPeriod = (destinationName: string): DayPeriod => ({
-  title: "Tarde",
-  steps: [{ kind: "transit", time: "16:45", duration: "~30 min", destinationName }], // REVISAR: tempo de deslocamento estimado
+const villageCard = (time: string): StopCard => ({
+  id: "village",
+  address: VILLAGE_ADDRESS,
+  name: "Winter Garden: Compras",
+  icon: "bag",
+  time,
+  shopRegionId: "winter-garden-village",
+  sections: [
+    {
+      color: "navy",
+      icon: "parking",
+      title: "Estacionamento",
+      paragraphs: [
+        "Estacionamento próprio do lifestyle center, **gratuito** e amplo.",
+      ],
+    },
+    {
+      color: "citrus",
+      icon: "bag",
+      title: "Lojas âncora",
+      paragraphs: [
+        "Target, Lowe's, Bealls, Best Buy, HomeGoods, Marshalls, Ross, Burlington, Old Navy, Ulta, Bath & Body Works, PetSmart, Party City, Jo-Ann, World Market, Victoria's Secret. **Mais de 80 lojas** num só estacionamento.",
+      ],
+    },
+    {
+      color: "gold",
+      icon: "lightbulb",
+      title: "Sugestão",
+      paragraphs: [
+        "**Priorizem as âncoras relevantes** para vocês antes que o movimento de sábado aumente.",
+      ],
+    },
+  ],
+});
+
+const walkCard = (time: string): StopCard => ({
+  id: "winter-garden-passeio",
+  address: "Plant St, Winter Garden, FL 34787",
+  name: "Winter Garden: Passeio",
+  icon: "tree",
+  time,
+  sections: [
+    {
+      color: "palm",
+      icon: "sparkle",
+      title: "Curiosidades",
+      list: [
+        "**Antiga capital da laranja**: no século XX, a cidade era um importante polo de cultivo e transporte de frutas cítricas. A história da região é preservada até hoje nos trilhos e museus locais.",
+        "**Trilho virou parque**: a antiga linha férrea que cortava o centro foi transformada na West Orange Trail, uma ciclovia arborizada de mais de 35 km que passa bem no meio das lojas e restaurantes.",
+        "**Cinema histórico**: o Garden Theatre, inaugurado em 1935, foi um dos primeiros cinemas da Flórida a ter ar-condicionado. Hoje funciona como teatro e centro cultural restaurado.",
+        "**Clima de cidade pequena**: fica a cerca de 25 a 30 minutos dos parques da Disney, mas preserva uma atmosfera autêntica de interior americano, sem parecer um ponto turístico artificial.",
+      ],
+    },
+    {
+      color: "gold",
+      icon: "lightbulb",
+      title: "Dicas de passeio",
+      list: [
+        "**Sábado de manhã é o dia ouro**: visite entre 8h e 13h para aproveitar a Winter Garden Farmers Market, uma feira ao ar livre premiada com comidas artesanais, flores, frutas e música ao vivo.",
+        "**Almoce no Plant Street Market**: é um mercado gastronômico coberto estilo food hall com várias opções ótimas (hambúrgueres, comida mexicana, cafés e a cervejaria artesanal Crooked Can).",
+        "**Explore a Plant Street a pé**: a rua principal concentra lojinhas independentes, livrarias, sorveterias e cafés com mesas na calçada.",
+        "**Alugue uma bicicleta**: se tiver tempo extra, vale alugar uma bike perto do centro para pedalar um trecho da West Orange Trail.",
+      ],
+    },
+    {
+      color: "citrus",
+      icon: "camera",
+      title: "Melhores lugares para fotos",
+      list: [
+        "**Letreiro e torre do relógio**: a torre de tijolos vermelhos no cruzamento da Plant Street com a trilha é o cartão-postal clássico da cidade.",
+        "**Trilhos e vagão antigo**: perto do Central Florida Railroad Museum há um vagão de trem histórico restaurado que rende ótimos cliques.",
+        "**Fachada do Garden Theatre**: o letreiro estilo vintage iluminado na Plant Street fica especialmente bonito no fim da tarde.",
+        "**Fonte da Centennial Plaza**: o chafariz cercado por bancos e árvores no meio do centrinho é perfeito para fotos descontraídas em família.",
+      ],
+    },
+  ],
 });
 
 const gameCards: StopCard[] = [
@@ -123,74 +240,24 @@ const gameCards: StopCard[] = [
     },
 ];
 
-const christmasCards: StopCard[] = [
-    {
-      id: "administration-garage",
-      address: "300 Liberty Ave, Orlando, FL 32801",
-      name: "Administration Garage",
-      icon: "parking",
-      time: "17:30",
-      sections: [
-        {
-          color: "navy",
-          icon: "parking",
-          title: "Endereço e estacionamento",
-          paragraphs: [
-            "Administration Garage (Administration Center Garage), 300 Liberty Ave, Orlando, FL 32801.",
-            "Fica perto da prefeitura, no centro de Orlando.",
-          ],
-        },
-        {
-          color: "attn",
-          icon: "alert",
-          title: "Atenção",
-          paragraphs: [
-            "Valor no dia do evento **não confirmado**: a cidade de Orlando vende o estacionamento de eventos pelo site orlando.gov. Conferir antes.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "dr-phillips-center",
-      name: "Dr. Phillips Center: Frontyard Holiday Festival",
-      icon: "tree",
-      time: "17:30",
-      sections: [
-        {
-          color: "navy",
-          icon: "parking",
-          title: "Endereço",
-          paragraphs: ["445 S Magnolia Ave, Orlando, FL 32801 (entre as ruas W South e E Anderson)."],
-        },
-        {
-          color: "citrus",
-          icon: "tree",
-          title: "Sobre",
-          paragraphs: [
-            "Festival **gratuito** de 27/11 a 31/12/2026, com música ao vivo, filmes de Natal, comidinhas sazonais, luzes e neve artificial todas as noites.",
-          ],
-        },
-        {
-          color: "gold",
-          icon: "lightbulb",
-          title: "Dica",
-          paragraphs: [
-            "Vá depois do pôr do sol (**por volta das 17h30**) para ver as luzes acesas.",
-            "Combine com o grupo do jogo o **ponto e o horário** de encontro.",
-          ],
-        },
-        {
-          color: "attn",
-          icon: "alert",
-          title: "Atenção",
-          paragraphs: [
-            "A programação exata do dia 16 **ainda não foi divulgada**: conferir perto da data.",
-            "Distância a pé até o Kia Center **não confirmada**.",
-          ],
-        },
-      ],
-    },
-];
+const WAKE_UP_TILE = { label: "Acordar", value: "7h00" };
+const IHOP_TILE = { label: "IHOP", value: "~8h30" };
+const RETURN_TILE = { label: "Volta", value: "22h00" };
+
+/** A manhã é igual nas duas variações: café no IHOP e compras no Winter Garden. */
+const dayPeriod: DayPeriod = {
+  title: "Manhã",
+  steps: [
+    { kind: "transit", time: "08:00", duration: "~25 min", destinationName: "IHOP (International Dr)" },
+    { kind: "stop", time: "08:30", stopId: "ihop-6005-international-dr", name: "Café da manhã no IHOP", icon: "burger" },
+    { kind: "transit", time: "10:00", duration: "~30 min", destinationName: "Winter Garden Village" }, // REVISAR: tempo estimado
+    { kind: "stop", time: "10:30", stopId: "village", name: "Winter Garden: Compras", icon: "bag" },
+    { kind: "stop", time: UNDEFINED_TIME, stopId: "winter-garden-passeio", name: "Winter Garden: Passeio", icon: "tree" },
+  ],
+};
+
+const dayNotes = [{ icon: "car" as const, text: "De carro: **~25 min** da casa até o IHOP (6005 International Dr), saindo **às 8h**." }];
+const dayCards = [ihopCard, villageCard("10:30"), walkCard(UNDEFINED_TIME)];
 
 export default {
   dateISO: "2026-12-16",
@@ -204,46 +271,30 @@ export default {
     gospelReading: "João 3:17–21",
     psalm: "Salmo 125",
   },
-  calendarTitle: "Islands of Adventure e noite de jogo ou de natal",
-  title: "Islands of Adventure e noite em Orlando",
-  split: ["parque", "turismo"],
+  calendarTitle: "IHOP, Winter Garden e noite de jogo ou de compras",
+  title: "IHOP, Winter Garden e noite em Orlando",
+  split: ["compras", "turismo"],
   itinerary: {
     kind: "split",
     tracks: [
       {
-        key: "islands-of-adventure",
-        category: "parque",
-        title: "Islands of Adventure",
-        mode: "checklist",
-        parkId: "islands-of-adventure",
-        park: {
-          name: "Islands of Adventure",
-          departure: "8h10",
-          opening: "9h",
-          closing: "19h",
-        },
-        summary: "Primeira visita ao Islands of Adventure, na ordem do roteiro.",
-        journey: {
-          tiles: [{ label: "Acordar", value: "7h10" }, { label: "Sair de casa", value: "8h10" }, { label: "Estacionamento abre", value: "8h00" }, { label: "Parque aberto", value: "9h–19h" }],
-          notes: [],
-          alerts: [],
-        },
-        attractions: islandsAttractions,
-      },
-      {
         key: "noite-jogo",
-        category: "turismo",
-        title: "Orlando Magic no Kia Center",
+        category: "compras",
+        title: "IHOP, Winter Garden e jogo de basquete",
         mode: "schedule",
-        summary: "Jogo do Orlando Magic x Cleveland Cavaliers no Kia Center (400 W Church St), às 19h (horário de Orlando).",
-        group: "Os meninos",
+        summary: "Café da manhã no IHOP, compras no Winter Garden e, à noite, o jogo do Orlando Magic x Cleveland Cavaliers no Kia Center (400 W Church St), às 19h (horário de Orlando).",
+        group: "Grupo todo de dia · os meninos no jogo à noite",
         journey: {
-          tiles: [LEAVE_ISLANDS_TILE, { label: "Início do jogo", value: "19h00" }, RETURN_TILE],
-          notes: [NIGHT_NOTE],
-          alerts: [],
+          tiles: [WAKE_UP_TILE, IHOP_TILE, { label: "Início do jogo", value: "19h00" }, RETURN_TILE],
+          notes: dayNotes,
+          alerts: [FREE_LUNCH_ALERT],
         },
         periods: [
-          leaveIslandsPeriod("Centro de Orlando (estacionamento)"),
+          dayPeriod,
+          {
+            title: "Tarde",
+            steps: [{ kind: "transit", time: "16:45", duration: "~35 min", destinationName: "Centro de Orlando (estacionamento)" }], // REVISAR: tempo estimado
+          },
           {
             title: "Noite",
             steps: [
@@ -254,32 +305,28 @@ export default {
             ],
           },
         ],
-        cards: gameCards,
+        cards: [...dayCards, ...gameCards],
       },
       {
-        key: "noite-natal",
-        category: "turismo",
-        title: "Decoração de Natal no Dr. Phillips Center",
+        key: "noite-compras",
+        category: "compras",
+        title: "IHOP, Winter Garden e compras no shopping",
         mode: "schedule",
-        summary: "Decoração de Natal (Frontyard Holiday Festival, gratuito) no Dr. Phillips Center (445 S Magnolia Ave).",
-        group: "Outro grupo",
+        summary: "Café da manhã no IHOP, compras no Winter Garden e, à noite, compras em um shopping.",
+        group: "Grupo todo de dia · outro grupo nas compras à noite",
         journey: {
-          tiles: [LEAVE_ISLANDS_TILE, { label: "Chegada", value: "17h30" }, RETURN_TILE],
-          notes: [NIGHT_NOTE],
-          alerts: [],
+          tiles: [WAKE_UP_TILE, IHOP_TILE, { label: "Compras à noite", value: UNDEFINED_TIME }],
+          notes: dayNotes,
+          alerts: [FREE_LUNCH_ALERT],
         },
         periods: [
-          leaveIslandsPeriod("Administration Garage (centro de Orlando)"),
+          dayPeriod,
           {
             title: "Noite",
-            steps: [
-              { kind: "stop", time: "17:30", stopId: "administration-garage", name: "Estacionamento: Administration Garage", icon: "parking" },
-              { kind: "stop", time: "17:45", stopId: "dr-phillips-center", name: "Frontyard Holiday Festival", icon: "tree" },
-              { kind: "transit", time: "22:00", destinationName: "Storey Lake Resort (volta)" },
-            ],
+            steps: [{ kind: "stop", time: UNDEFINED_TIME, stopId: "", name: "Compras no shopping (a definir)", icon: "bag" }],
           },
         ],
-        cards: christmasCards,
+        cards: dayCards,
       },
     ],
   },
@@ -287,17 +334,17 @@ export default {
     {
       id: "noite-do-jogo",
       label: "Noite do jogo",
-      calendarTitle: "Islands of Adventure e noite de jogo",
-      supportLine: "Islands de dia · **os meninos** no jogo à noite",
-      trackKeys: ["islands-of-adventure", "noite-jogo"],
+      calendarTitle: "IHOP, Winter Garden e noite de jogo",
+      supportLine: "Grupo todo de dia · **os meninos** no jogo à noite",
+      trackKeys: ["noite-jogo"],
       isDefault: true,
     },
     {
-      id: "noite-de-natal",
-      label: "Noite de Natal",
-      calendarTitle: "Islands of Adventure e noite de natal",
-      supportLine: "Islands de dia · **outro grupo** na decoração à noite",
-      trackKeys: ["islands-of-adventure", "noite-natal"],
+      id: "noite-de-compras",
+      label: "Noite de compras",
+      calendarTitle: "IHOP, Winter Garden e compras à noite",
+      supportLine: "Grupo todo de dia · **outro grupo** nas compras no shopping à noite",
+      trackKeys: ["noite-compras"],
     },
   ],
 } satisfies DayData;
